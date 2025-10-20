@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community Engagement on Food Security – Garden Projects</title>
+  <meta name="description" content="Innovators group project website: Community engagement on food security through garden projects in Seshego, Polokwane.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --primary-light: #4caf50;
+      --secondary: #ff9800;
+      --secondary-dark: #f57c00;
+      --accent: #8bc34a;
+      --accent-light: #c5e1a5;
+      --text: #2e3a40;
+      --text-light: #5a6978;
+      --bg: #f8fdf5;
+      --card: #ffffff;
+      --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #ffca28 100%);
+      --shadow: 0 10px 30px rgba(46, 125, 50, 0.15);
+      --radius: 16px;
+      --maxw: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 195, 74, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(76, 175, 80, 0.05) 0%, transparent 20%);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2.5rem;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 5px;
+      background: var(--gradient);
+      border-radius: 5px;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(139, 195, 74, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      padding: 5px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 15px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .brand .logo {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      background: var(--gradient);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+      animation: pulse 3s infinite;
+    }
+
+    .links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .links a {
+      font-weight: 500;
+      color: var(--text);
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .links a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: width 0.3s ease;
+    }
+
+    .links a:hover {
+      color: var(--primary);
+    }
+
+    .links a:hover:after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 20px 60px;
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(139, 195, 74, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.1) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-graphic {
+      width: 100%;
+      max-width: 500px;
+      height: 400px;
+      background: 
+        radial-gradient(circle at 30% 30%, var(--primary-light) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, var(--accent) 0%, transparent 50%);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      box-shadow: 
+        inset 0 0 50px rgba(255, 255, 255, 0.5),
+        0 20px 40px rgba(46, 125, 50, 0.2);
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-graphic:before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 60%;
+      height: 60%;
+      background: 
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--gradient);
+      color: white;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+    }
+
+    .hero h1 {
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--text) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    .cta {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover:before {
+      left: 100%;
+    }
+
+    .btn.primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(46, 125, 50, 0.4);
+    }
+
+    .btn.secondary {
+      background: var(--gradient-secondary);
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+    }
+
+    .btn.secondary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(255, 152, 0, 0.4);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(139, 195, 74, 0.1);
+    }
+
+    .stat:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(46, 125, 50, 0.2);
+    }
+
+    .stat .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .stat .label {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 20px;
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    section:nth-child(even) {
+      background: rgba(139, 195, 74, 0.05);
+      border-radius: 0;
+      position: relative;
+    }
+
+    section:nth-child(even):before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 15px;
+    }
+
+    .section-header h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-header p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-light);
+    }
+
+    .grid {
+      display: grid;
+      gap: 30px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(139, 195, 74, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--gradient);
+      transform: scaleY(0);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(46, 125, 50, 0.15);
+    }
+
+    .card:hover:before {
+      transform: scaleY(1);
+    }
+
+    .card-icon {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient);
+      color: white;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.2);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(139, 195, 74, 0.1);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.8rem;
+      margin: 5px 8px 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Calculator Styles */
+    .calculator-input-group {
+      margin-bottom: 20px;
+    }
+
+    .calculator-input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .calculator-input-group input,
+    .calculator-input-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(139, 195, 74, 0.3);
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .calculator-input-group input:focus,
+    .calculator-input-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+      background: white;
+      outline: none;
+    }
+
+    .form-button {
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .form-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    .result-box {
+      background: rgba(139, 195, 74, 0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .result-box h4 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .result-box ul {
+      list-style-type: none;
+    }
+
+    .result-box li {
+      margin-bottom: 8px;
+      padding-left: 0;
+    }
+
+    .result-box li:before {
+      content: none;
+    }
+    
+    .error-message {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+
+    /* Table */
+    .table-container {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--gradient);
+    }
+
+    th {
+      padding: 18px 20px;
+      text-align: left;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(139, 195, 74, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(139, 195, 74, 0.05);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 16px 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--gradient);
+      color: white;
+      padding: 80px 20px 30px;
+      position: relative;
+    }
+
+    footer:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="white"/></svg>');
+      background-size: 100% 100px;
+      background-repeat: no-repeat;
+      background-position: top;
+      opacity: 0.1;
+    }
+
+    .foot {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .foot-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .foot-column h3:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+    }
+
+    .foot-column p, .foot-column a {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .foot-column a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: white;
+      color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(2deg);
+      }
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--gradient);
+      z-index: 1001;
+      transition: width 0.2s ease;
+    }
+
+    /* Floating Elements */
+    .floating {
+      position: absolute;
+      z-index: -1;
+      opacity: 0.7;
+    }
+
+    .floating.leaf1 {
+      top: 10%;
+      left: 5%;
+      animation: float 8s ease-in-out infinite;
+      font-size: 3rem;
+      color: var(--accent);
+    }
+
+    .floating.leaf2 {
+      top: 20%;
+      right: 10%;
+      animation: float 6s ease-in-out infinite 1s;
+      font-size: 2.5rem;
+      color: var(--primary-light);
+    }
+
+    .floating.leaf3 {
+      bottom: 15%;
+      left: 8%;
+      animation: float 7s ease-in-out infinite 2s;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    /* Form Styles */
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(139, 195, 74, 0.3);
+      border-radius: 8px;
+      margin: 8px 0 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+      background: white;
+      outline: none;
+    }
+
+    .form-status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 1024px) {
+      .foot {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 120px 20px 60px;
+      }
+
+      .hero-content, .hero-visual {
+        width: 100%;
+      }
+
+      .hero-visual {
+        margin-top: 40px;
+      }
+
+      .hero-graphic {
+        height: 300px;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid rgba(139, 195, 74, 0.1);
+      }
+
+      .links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .two, .three, .four {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="floating leaf1">🍃</div>
+  <div class="floating leaf2">🌿</div>
+  <div class="floating leaf3">🍀</div>
+
+  <header id="header">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-seedling"></i></div>
+        <span>Innovators • Food Security</span>
+      </div>
+      <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div id="links" class="links">
+        <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+        <a href="#problem"><i class="fas fa-exclamation-triangle"></i> Problem</a>
+        <a href="#questions"><i class="fas fa-question-circle"></i> Research</a>
+        <a href="#benefits"><i class="fas fa-chart-line"></i> Benefits</a>
+        <a href="#types"><i class="fas fa-leaf"></i> Garden Types</a>
+        <a href="#challenges"><i class="fas fa-tasks"></i> Challenges</a>
+        <a href="#study-area"><i class="fas fa-map-marker-alt"></i> Study Area</a>
+        <a href="#calculator"><i class="fas fa-calculator"></i> Water Calculator</a>
+        <a href="#advanced-planner"><i class="fas fa-seedling"></i> Garden Planner</a> <a href="#target"><i class="fas fa-bullseye"></i> Target</a>
+        <a href="#implementation"><i class="fas fa-cogs"></i> Implementation</a>
+        <a href="#results"><i class="fas fa-chart-bar"></i> Results</a>
+        <a href="#team"><i class="fas fa-users"></i> Team</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Project Website</span>
+      <h1>Community Engagement on Food Security through <span style="color: var(--primary);">Garden Projects</span></h1>
+      <p>A website for a school assignment by the <strong>Innovators</strong> group (TUT), focusing on food gardens as a solution to household food insecurity in Seshego, Polokwane.</p>
+      <div class="cta">
+        <a class="btn primary" href="#about">
+          <i class="fas fa-book-open"></i> Read Summary
+        </a>
+        <a class="btn secondary" href="#contact">
+          <i class="fas fa-paper-plane"></i> Get in touch
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="number">Seshego</div>
+          <div class="label">Focus Area</div>
+        </div>
+        <div class="stat">
+          <div class="number">Qualitative</div>
+          <div class="label">Research Method</div>
+        </div>
+        <div class="stat">
+          <div class="number">4 Types</div>
+          <div class="label">Garden Models</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-graphic"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-header">
+      <h2>Orientation & Introduction</h2>
+      <p>Community gardens transform unused spaces into productive areas that supply fresh food and build resilience.</p>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <div class="card-icon">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <h3>Community Empowerment</h3>
+        <p>Community gardens empower residents to manage local food systems through shared planning, planting, and maintenance. This project explores how gardens can address food insecurity in Seshego.</p>
+        <div class="chips" aria-label="Themes">
+          <span class="tag">Food Security</span>
+          <span class="tag">Sustainability</span>
+          <span class="tag">Community Cohesion</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-icon">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <h3>Project Aims</h3>
+        <ul>
+          <li>Describe community, school, home, and entrepreneurial food gardens.</li>
+          <li>Evaluate social, economic, and environmental impacts.</li>
+          <li>Encourage integration into policy, education, and local planning.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="section-header">
+      <h2>Problem Statement</h2>
+      <p>Addressing food insecurity in Seshego through sustainable garden projects</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <i class="fas fa-exclamation-circle"></i>
+      </div>
+      <h3>The Challenge</h3>
+      <p>South Africa remains food secure at a national level, yet many households especially in townships like <strong>Seshego</strong> experience hunger and limited access to nutritious food. Causes include unemployment, high food prices, limited green spaces, and lack of gardening knowledge. Grants help but cannot eliminate household food insecurity. <em>Local garden projects</em> are a practical strategy to improve access to affordable, healthy food while promoting ecological benefits.</p>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="section-header">
+      <h2>Research Questions</h2>
+      <p>Key questions guiding our investigation into food garden impacts</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-question"></i>
+        </div>
+        <h3>Research Focus</h3>
+        <ol>
+          <li>How do food garden projects impact household food security in Seshego?</li>
+          <li>Which factors influence project success and what challenges hinder effectiveness?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <h3>Study Hypothesis</h3>
+        <p>With adequate resources (land, water, tools, skills), food gardens increase food security, encourage eco‑friendly habits (composting, water saving), and strengthen social ties.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits">
+    <div class="section-header">
+      <h2>Effects & Benefits of Food Gardens</h2>
+      <p>Multiple advantages of implementing community garden projects</p>
+    </div>
+    <div class="grid three">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-apple-alt"></i>
+        </div>
+        <h3>Nutrition</h3>
+        <p>Improved access to fresh vegetables and fruits supports dietary diversity and health.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-money-bill-wave"></i>
+        </div>
+        <h3>Economy</h3>
+        <p>Reduces household food costs; surplus can generate income for families or groups.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Community</h3>
+        <p>Builds skills, intergenerational learning, and social cohesion via shared work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="section-header">
+      <h2>Types of Food Gardens</h2>
+      <p>Different models for implementing food garden projects</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-people-carry"></i>
+        </div>
+        <h3>Community Gardens</h3>
+        <p>Shared plots on unused land (e.g., near community centres or schools). Provide produce, skills training, and local sales opportunities.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-school"></i>
+        </div>
+        <h3>School Gardens</h3>
+        <p>Hands‑on learning spaces that enrich curricula and nutrition awareness for learners.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <h3>Home/Backyard Gardens</h3>
+        <p>Small plots for household consumption; build self‑reliance and reduce grocery costs.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Entrepreneurial Gardens</h3>
+        <p>Market‑oriented production that can create jobs and stimulate local economies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenges">
+    <div class="section-header">
+      <h2>Challenges & Practical Solutions</h2>
+      <p>Addressing common obstacles in garden project implementation</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Land Access</h3>
+        <p>Urban space is scarce; long‑term access is uncertain.</p>
+        <p><strong>Solution:</strong> Partner with municipalities, schools, churches, and landowners; use leases or permits.</p>
+      </div>
+      <div class="card">
+        <h3>Funding & Resources</h3>
+        <p>Tools, seeds, fencing, and water are costly.</p>
+        <p><strong>Solution:</strong> Apply for grants, seek NGO/corporate sponsorships, crowdfunding, and in‑kind donations.</p>
+      </div>
+      <div class="card">
+        <h3>Water Access</h3>
+        <p>Shortages increase plant stress and costs.</p>
+        <p><strong>Solution:</strong> Rainwater harvesting, drought‑tolerant crops, mulching, and scheduled watering.</p>
+      </div>
+      <div class="card">
+        <h3>Skills Gaps</h3>
+        <p>Limited gardening expertise reduces yields.</p>
+        <p><strong>Solution:</strong> Workshops, extension support, simple guides, and local mentorship.</p>
+      </div>
+      <div class="card">
+        <h3>Vandalism/Theft</h3>
+        <p>Open public spaces can be targeted.</p>
+        <p><strong>Solution:</strong> Fencing, lighting, signage, community ownership, and watch groups.</p>
+      </div>
+      <div class="card">
+        <h3>Weather & Pests</h3>
+        <p>Seasonal limits and infestations affect yields.</p>
+        <p><strong>Solution:</strong> Seasonal planning, shade/greenhouses, and natural pest control.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="study-area">
+    <div class="section-header">
+      <h2>Project Site: Seshego (Polokwane)</h2>
+      <p>Location and context of our research study</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-map-marked-alt"></i>
+        </div>
+        <h3>Research Location</h3>
+        <p>Seshego lies northwest of Polokwane in the Capricorn District Municipality. The study considered the <strong>Greenside Community Garden</strong> (six original members, plus volunteers) and <strong>five backyard gardens</strong> in Luthuli Phase 1. Common crops include cabbage, spinach, carrots, potatoes, onions, tomatoes, and beetroot.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-user-friends"></i>
+        </div>
+        <h3>Target Groups</h3>
+        <p>Low‑income households, unemployed individuals, elderly citizens, youth, learners, and people with disabilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="section-header">
+      <h2>Field Size & Water Needs Calculator</h2>
+      <p>Estimate water requirements for your garden and learn water conservation techniques</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <h3>Calculate Your Daily Water Need</h3>
+        <p style="margin-bottom: 20px;">Use the form below to estimate the water your garden will need based on its size.</p>
+
+        <div class="calculator-input-group">
+          <label for="widthInput">Field Width (m):</label>
+          <input type="number" id="widthInput" value="20" min="1" step="0.1">
+        </div>
+
+        <div class="calculator-input-group">
+          <label for="lengthInput">Field Length (m):</label>
+          <input type="number" id="lengthInput" value="15" min="1" step="0.1">
+        </div>
+        
+        <button class="form-button" onclick="calculateWaterNeeds()">Calculate Needs</button>
+        
+        <div id="results" class="result-box" style="display: none;">
+          <h4>Estimated Daily Requirements:</h4>
+          <ul class="list-style-none" style="margin-top: 10px;">
+            <li>Area: <span id="areaResult"></span> m²</li>
+            <li>Daily Water Need: <span id="dailyWaterResult"></span> Litres (L)</li>
+            <li>Monthly Water Need: <span id="monthlyWaterResult"></span> Litres (L)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-tint"></i>
+        </div>
+        <h3>Water Conservation Tips</h3>
+        <ul class="list-style-none">
+          <li><strong>Rainwater Harvesting:</strong> Use tanks to capture and store water.</li>
+          <li><strong>Drip Irrigation:</strong> Direct water slowly to the plant roots, reducing waste.</li>
+          <li><strong>Mulching:</strong> Reduces water loss by up to 30% by covering the soil surface.</li> 
+          <li><strong>Drought-Tolerant Crops:</strong> Choose crops that require less water in dry seasons.</li>
+        </ul>
+
+        <h4 style="margin-top: 20px; color: #1a5e2a;">Example Garden Calculation:</h4>
+        <p style="font-size: 0.9em;">
+          <strong>Field:</strong> 20m &times; 15m = 300 m²<br>
+          <strong>Water need:</strong> 5 L/m²/day &rarr; 1,500 L/day (1.5 kL)<br>
+          <strong>Monthly need:</strong> &approx; 45,000 L
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <section id="advanced-planner">
+    <div class="section-header">
+      <h2>Advanced Garden Planner</h2>
+      <p>Optimize your planting density, fertilizer needs, and watering schedule.</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <h3>Planting & Fertilizer Estimator</h3>
+        <p style="margin-bottom: 20px;">Use the tool to plan your garden's capacity.</p>
+
+        <div class="calculator-input-group">
+          <label for="gardenAreaInput">Garden Area (m²):</label>
+          <input type="number" id="gardenAreaInput" value="10" min="1" step="1">
+          <p id="areaError" class="error-message" style="display: none;">Area must be a positive number.</p>
+        </div>
+
+        <div class="calculator-input-group">
+          <label for="plantTypeSelect">Plant Type:</label>
+          <select id="plantTypeSelect">
+            <option value="cabbage">Cabbage (0.5m² per plant)</option>
+            <option value="spinach">Spinach (0.2m² per plant)</option>
+            <option value="carrot">Carrots (0.01m² per plant)</option>
+            <option value="tomato">Tomatoes (1m² per plant)</option>
+          </select>
+        </div>
+
+        <div class="calculator-input-group">
+          <label for="wateringFrequencySelect">Watering Frequency:</label>
+          <select id="wateringFrequencySelect">
+            <option value="daily">Daily</option>
+            <option value="2days">Every 2 Days</option>
+            <option value="3days">Every 3 Days (Drought-tolerant)</option>
+          </select>
+        </div>
+        
+        <button class="form-button" onclick="calculateGardenPlan()">Plan Garden</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3>Planning Results & Strategy</h3>
+        <div id="plannerResults" class="result-box" style="display: none;">
+          <h4>Calculated Strategy:</h4>
+          <ul class="list-style-none" style="margin-top: 10px;">
+            <li>Area to use: <span id="areaPlanResult"></span> m²</li>
+            <li>Max Plants: <span id="plantsPerSqMeterResult"></span> <span id="plantNameResult"></span></li>
+            <li>Recommended Watering: <span id="wateringDecision"></span></li>
+            <li><strong>Fertilizer Need (NPK):</strong> <span id="fertilizerNeed"></span></li>
+          </ul>
+        </div>
+        <p id="plannerError" class="error-message" style="margin-top: 20px; display: none;">Please correct the errors and calculate again.</p>
+
+        <h4 style="margin-top: 20px; color: #1a5e2a;">Best Practice Visual (Conceptual)</h4>
+        <div style="height: 150px; background-color: var(--accent-light); border-radius: 8px; padding: 10px; display: flex; align-items: flex-end; justify-content: space-around;">
+          <div style="width: 25%; height: 80%; background-color: var(--primary); border-radius: 4px; text-align: center; color: white; font-size: 0.8em; padding-top: 5px;">Plants<br>Density</div>
+          <div style="width: 25%; height: 60%; background-color: var(--secondary); border-radius: 4px; text-align: center; color: white; font-size: 0.8em; padding-top: 5px;">Watering<br>Schedule</div>
+          <div style="width: 25%; height: 40%; background-color: var(--primary-dark); border-radius: 4px; text-align: center; color: white; font-size: 0.8em; padding-top: 5px;">Fertilizer<br>Use</div>
+        </div>
+        <p style="font-size: 0.8em; text-align: center; margin-top: 5px;">*Bar chart concept for visual output.</p>
+      </div>
+    </div>
+  </section>
+  <section id="target">
+    <div class="section-header">
+      <h2>Target Groups & Outcomes</h2>
+      <p>Identifying beneficiaries and expected impacts</p>
+    </div>
+    <div class="grid three">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <h3>Households</h3>
+        <p>Reduce food costs; improve nutrition and resilience.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-school"></i>
+        </div>
+        <h3>Schools</h3>
+        <p>Enhance learning; provide produce for feeding schemes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-allergies"></i>
+        </div>
+        <h3>Youth & Elderly</h3>
+        <p>Skills transfer, mentorship, and community inclusion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="implementation">
+    <div class="section-header">
+      <h2>Implementation Strategies</h2>
+      <p>Practical approaches for successful garden projects</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <h3>Action Plan</h3>
+        <ul>
+          <li>Coordinate with local government, NGOs, schools, and leaders.</li>
+          <li>Train on organic methods, water saving, composting, and seed saving.</li>
+          <li>Form garden committees/co‑ops for oversight and conflict resolution.</li>
+          <li>Integrate gardens into curricula and after‑school programs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <h3>Recommendations</h3>
+        <ul>
+          <li>Create a community farm in Luthuli Phase for residents.</li>
+          <li>Visit larger farms for free seedlings and soil knowledge.</li>
+          <li>Request municipal support for reliable water access.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="section-header">
+      <h2>Results & Discussion</h2>
+      <p>Summary of research findings and implications</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Research Findings</h3>
+        <p><strong>Method:</strong> Qualitative (interviews, observations, open‑ended questionnaires). Participants could respond in Sepedi or English.</p>
+        <p><strong>Findings:</strong> Gardens improved food security, cut costs, provided fresh produce, and built skills and community connections.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3>Challenges & Recommendations</h3>
+        <p><strong>Challenges:</strong> Water shortages, limited space, funding gaps, theft.</p>
+        <p><strong>Need:</strong> Stronger support from government and NGOs to scale and sustain impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-header">
+      <h2>Innovators Team</h2>
+      <p>Meet the students behind this research project</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <h3>Group Members</h3>
+      <div class="table-container">
+        <table aria-label="Students">
+          <thead>
+            <tr>
+              <th>Student Number</th>
+              <th>Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>251522375</td>
+              <td>O. Moloto</td>
+            </tr>
+            <tr>
+              <td>241015106</td>
+              <td>A. Duva</td>
+            </tr>
+            <tr>
+              <td>250718330</td>
+              <td>H. Mabunda</td>
+            </tr>
+            <tr>
+              <td>251071861</td>
+              <td>M. Ramagoma</td>
+            </tr>
+            <tr>
+              <td>231078576</td>
+              <td>R. Maluleke</td>
+            </tr>
+            <tr>
+              <td>242144660</td>
+              <td>N. Mabotja</td>
+            </tr>
+            <tr>
+              <td>251497141</td>
+              <td>K. Marishane</td>
+            </tr>
+            <tr>
+              <td>250393431</td>
+              <td>L. Moloto</td>
+            </tr>
+            <tr>
+              <td>250706251</td>
+              <td>J. Matshaba</td>
+            </tr>
+            <tr>
+              <td>250706251</td>
+              <td>L. Ngqonga</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <h2>Contact the Team</h2>
+      <p>Get in touch with the Innovators group</p>
+    </div>
+    <div class="grid two">
+      <form id="contactForm" class="card" aria-label="Contact form">
+        <div class="card-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h3>Send us a Message</h3>
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="e.g. you@example.com" required>
+        <label for="msg">Message</label>
+        <textarea id="msg" name="message" rows="4" placeholder="Write your message" required></textarea>
+        <button class="btn primary" type="submit">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-info-circle"></i>
+        </div>
+        <h3>Thank You</h3>
+        <p>We appreciate your interest in our project on community engagement and food security through garden projects in Seshego.</p>
+        <p>Your feedback and questions are valuable to us as we continue our research and work toward sustainable solutions for food insecurity.</p>
+        <div class="chips">
+          <span class="tag">Food Security</span>
+          <span class="tag">Community Gardens</span>
+          <span class="tag">Sustainability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="section-header">
+      <h2>References</h2>
+      <p>Academic sources that informed our research</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <i class="fas fa-book"></i>
+      </div>
+      <h3>Selected Bibliography</h3>
+      <ul>
+        <li>Altieri, M.A., Funes‑Monzote, F.R., & Petersen, P. (2012). <em>Agronomy for Sustainable Development</em>, 32(1), 1–13.</li>
+        <li>Brown, K.H. & Jameton, A.L. (2000). <em>Journal of Public Health Policy</em>, 21(1), 20–39.</li>
+        <li>Draper, C. & Freedman, D. (2010). <em>Journal of Community Practice</em>, 18(4), 458–492.</li>
+        <li>Klemmer, C.D., Waliczek, T.M., & Zajicek, J.M. (2005). <em>HortTechnology</em>, 15(3), 448–452.</li>
+        <li>Mougeot, L.J. (2005). <em>Agropolis</em>. Earthscan.</li>
+        <li>Zezza, A., & Tasciotti, L. (2010). <em>Food Policy</em>, 35(4), 265–273.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="foot-column">
+        <h3>Innovators</h3>
+        <p>A student research group focused on community engagement and food security solutions through garden projects.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="foot-column">
+        <h3>Quick Links</h3>
+        <a href="#about">About Project</a>
+        <a href="#problem">Problem Statement</a>
+        <a href="#benefits">Garden Benefits</a>
+        <a href="#results">Research Findings</a>
+      </div>
+      <div class="foot-column">
+        <h3>Garden Types</h3>
+        <a href="#types">Community Gardens</a>
+        <a href="#types">School Gardens</a>
+        <a href="#types">Home Gardens</a>
+        <a href="#types">Entrepreneurial Gardens</a>
+      </div>
+      <div class="foot-column">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Seshego, Polokwane</p>
+        <p><i class="fas fa-university"></i> Tshwane University of Technology</p>
+        <p><i class="fas fa-users"></i> Innovators Group</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© <span id="year"></span> Innovators • Community Engagement on Food Security</p>
+      <p>This is our innovators Website - Academic Project</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const links = document.getElementById('links');
+    menuBtn.addEventListener('click', function() {
+      const isOpen = links.classList.contains('active');
+      links.classList.toggle('active');
+      menuBtn.innerHTML = isOpen ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form handler
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      
+      if(!name || !email || !message){
+        status.textContent = 'Please fill in all fields.';
+        status.style.color = '#e74c3c';
+        return;
+      }
+      
+      status.textContent = 'Thanks, ' + name + '! Your message has been sent.';
+      status.style.color = '#2e7d32';
+      form.reset();
+      
+      // Add animation to button
+      const submitBtn = form.querySelector('button');
+      submitBtn.style.animation = 'pulse 0.5s';
+      setTimeout(function() {
+        submitBtn.style.animation = '';
+      }, 500);
+    });
+
+    // Scroll progress indicator
+    window.addEventListener('scroll', function() {
+      const winHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset;
+      const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+      document.getElementById('progressBar').style.width = scrollPercent + '%';
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Input focus effects
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(function(input) {
+      input.addEventListener('focus', function() {
+        this.style.borderColor = 'var(--primary)';
+        this.style.boxShadow = '0 0 0 3px rgba(46, 125, 50, 0.1)';
+        this.style.background = 'white';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.style.borderColor = 'rgba(139, 195, 74, 0.3)';
+        this.style.boxShadow = 'none';
+        this.style.background = 'rgba(255, 255, 255, 0.8)';
+      });
+    });
+
+    // Add animation to cards on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+          entry.target.style.opacity = '0';
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.card').forEach(function(card) {
+      observer.observe(card);
+    });
+
+    // Add ripple effect to buttons
+    const buttons = document.querySelectorAll('.btn, .form-button'); // Added .form-button
+    buttons.forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+        
+        this.appendChild(ripple);
+        
+        setTimeout(function() {
+          ripple.remove();
+        }, 600);
+      });
+    });
+
+    // Water Calculator Function
+    function calculateWaterNeeds() {
+      const width = parseFloat(document.getElementById('widthInput').value);
+      const length = parseFloat(document.getElementById('lengthInput').value);
+      const resultsDiv = document.getElementById('results');
+      
+      if (isNaN(width) || isNaN(length) || width <= 0 || length <= 0) {
+        alert('Please enter valid positive numbers for width and length.');
+        resultsDiv.style.display = 'none';
+        return;
+      }
+      
+      const area = width * length;
+      const dailyWater = area * 5; // 5 liters per square meter per day
+      const monthlyWater = dailyWater * 30; // 30 days in a month
+      
+      document.getElementById('areaResult').textContent = area.toFixed(2);
+      document.getElementById('dailyWaterResult').textContent = dailyWater.toFixed(2);
+      document.getElementById('monthlyWaterResult').textContent = monthlyWater.toFixed(2);
+      
+      resultsDiv.style.display = 'block';
+    }
+    
+    // Advanced Garden Planner Function (New Feature)
+    function calculateGardenPlan() {
+      const areaInput = document.getElementById('gardenAreaInput');
+      const plantTypeSelect = document.getElementById('plantTypeSelect');
+      const wateringFrequencySelect = document.getElementById('wateringFrequencySelect');
+      const plannerResults = document.getElementById('plannerResults');
+      const areaError = document.getElementById('areaError');
+      const plannerError = document.getElementById('plannerError');
+      
+      const area = parseFloat(areaInput.value);
+      const plantType = plantTypeSelect.value;
+      const wateringFrequency = wateringFrequencySelect.value;
+      
+      // 1. Validation
+      areaError.style.display = 'none';
+      plannerError.style.display = 'none';
+      plannerResults.style.display = 'none';
+
+      if (isNaN(area) || area <= 0) {
+        areaError.style.display = 'block';
+        plannerError.textContent = 'Area must be a positive number.';
+        plannerError.style.display = 'block';
+        return;
+      }
+      
+      // 2. Data/Processing: Plant Density Mapping
+      const densityMap = {
+        'cabbage': { space: 0.5, name: 'Cabbage', fertilizer: 'High Nitrogen (N-heavy)' }, // 0.5 m^2 per plant
+        'spinach': { space: 0.2, name: 'Spinach', fertilizer: 'Balanced NPK' }, // 0.2 m^2 per plant
+        'carrot': { space: 0.01, name: 'Carrot', fertilizer: 'Low Nitrogen, High Potassium (K-heavy)' }, // 0.01 m^2 per plant
+        'tomato': { space: 1.0, name: 'Tomato', fertilizer: 'High Phosphorus/Potassium (P/K-heavy)' } // 1.0 m^2 per plant
+      };
+      
+      const plantData = densityMap[plantType];
+      const maxPlants = Math.floor(area / plantData.space);
+      
+      // 3. Decision Logic: Watering Strategy
+      let wateringAdvice = '';
+      if (wateringFrequency === 'daily' && ['spinach', 'cabbage'].includes(plantType)) {
+        wateringAdvice = 'Optimal for this plant type in dry season (morning)';
+      } else if (wateringFrequency === '3days' && ['carrot'].includes(plantType)) {
+        wateringAdvice = 'Good choice for water conservation/drought-tolerant crop.';
+      } else if (wateringFrequency === '2days') {
+        wateringAdvice = 'Standard frequency, monitor soil moisture.';
+      } else {
+        wateringAdvice = 'Review water needs; consider drip system.';
+      }
+
+      // 4. Output Display
+      document.getElementById('areaPlanResult').textContent = area.toFixed(2);
+      document.getElementById('plantsPerSqMeterResult').textContent = maxPlants;
+      document.getElementById('plantNameResult').textContent = plantData.name + (maxPlants !== 1 ? ' plants' : ' plant');
+      document.getElementById('wateringDecision').textContent = wateringAdvice;
+      document.getElementById('fertilizerNeed').textContent = plantData.fertilizer + ' is recommended.';
+
+      plannerResults.style.display = 'block';
+    }
+
+    // Add CSS for ripple effect (kept as a style element for consistency)
+    const rippleStyle = document.createElement('style');
+    rippleStyle.textContent = `
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.7);
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+      }
+      
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(rippleStyle);
+  </script>
+</body>
+</html>
